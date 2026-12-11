@@ -24,7 +24,6 @@ const footer = await readFile(footerPath, 'utf8');
 const paystackScript = '  <script src="https://js.paystack.co/v2/inline.js"></script>';
 const sharedCartScript = '  <script src="shared-cart.js"></script>';
 const betaAuthScript = '  <script src="beta-auth.js"></script>';
-const backgroundStylesheet = '  <link rel="stylesheet" href="background.css">';
 await rm(outputDirectory, { recursive: true, force: true });
 await mkdir(outputDirectory, { recursive: true });
 
@@ -46,7 +45,6 @@ for (const entry of entries) {
 
   if (extname(entry.name) === '.html') {
     let html = await readFile(sourcePath, 'utf8');
-    html = html.replace(/<head>/i, `<head>\n${backgroundStylesheet}`);
     const markerCount = html.split(footerMarker).length - 1;
     const cartMarkerCount = html.split(cartMarker).length - 1;
 
