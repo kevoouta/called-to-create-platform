@@ -80,6 +80,32 @@ async function checkBetaAccess(token: string, supabaseUrl: string, anonKey: stri
 export default async function betaGate(request: Request, context: EdgeContext) {
   const url = new URL(request.url);
   const pathname = url.pathname.toLowerCase();
+  const legacyPaths: Record<string, string> = {
+    '/index.html': '/',
+    '/beta.html': '/beta',
+    '/login.html': '/login',
+    '/explore.html': '/explore',
+    '/shop.html': '/shop',
+    '/how-it-works.html': '/how-it-works',
+    '/library.html': '/library',
+    '/course.html': '/course',
+    '/privacy.html': '/privacy',
+    '/terms.html': '/terms',
+    '/support.html': '/support',
+    '/search.html': '/search',
+    '/admin.html': '/admin',
+  };
+  if (legacyPaths[pathname]) {
+    const destination = new URL(legacyPaths[pathname], url.origin);
+    destination.search = url.search;
+    return new Response(null, {
+      status: 301,
+      headers: {
+        'Cache-Control': 'no-store',
+        Location: `${destination.pathname}${destination.search}`,
+      },
+    });
+  }
   if (publicPaths.has(pathname) || isPublicAsset(pathname)) return context.next();
 
   const supabaseUrl = Netlify.env.get('SUPABASE_URL')?.replace(/\/+$/, '');

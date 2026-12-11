@@ -50,6 +50,16 @@ test('leaves public beta and login pages available without a session', async () 
   assert.equal(await response.text(), 'public');
 });
 
+test('redirects legacy HTML paths to clean URLs', async () => {
+  const response = await betaGate(
+    new Request('https://example.test/beta.html?source=shared'),
+    { next: async () => new Response('legacy') },
+  );
+
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get('location'), '/beta?source=shared');
+});
+
 test('protects the static course catalog data file', async () => {
   const response = await betaGate(
     new Request('https://example.test/catalog.js'),
