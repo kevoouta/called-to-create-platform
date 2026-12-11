@@ -1,5 +1,14 @@
 const cookieName = 'c2c_beta_access';
-const publicPaths = new Set(['/beta.html', '/login.html', '/privacy.html', '/terms.html']);
+const publicPaths = new Set([
+  '/beta',
+  '/beta.html',
+  '/login',
+  '/login.html',
+  '/privacy',
+  '/privacy.html',
+  '/terms',
+  '/terms.html',
+]);
 
 declare const Netlify: {
   env: {
@@ -29,7 +38,7 @@ function getAccessToken(request: Request) {
 
 function loginRedirect(request: Request) {
   const currentUrl = new URL(request.url);
-  const loginUrl = new URL('/login.html', currentUrl.origin);
+  const loginUrl = new URL('/login', currentUrl.origin);
   loginUrl.searchParams.set('next', `${currentUrl.pathname}${currentUrl.search}`);
   return new Response(null, {
     status: 302,

@@ -33,7 +33,7 @@
 <body class="bg-brand-forest text-brand-white font-sans antialiased min-h-screen relative bg-[url('Background.png')] bg-repeat bg-center">
   <div class="fixed inset-0 bg-brand-forest/95 pointer-events-none -z-10"></div>
   <main class="min-h-screen flex flex-col items-center justify-center px-6 py-12">
-    <a href="beta.html" class="mb-8 inline-block">
+    <a href="/beta" class="mb-8 inline-block">
       <img src="C2C Logo (White).png" alt="Called to Create" class="h-16 w-auto" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
       <span class="hidden text-3xl font-heading tracking-widest">CALLED TO CREATE</span>
     </a>
@@ -80,7 +80,7 @@
 
       <p id="accessStatus" class="hidden text-xs leading-relaxed text-center" aria-live="polite"></p>
       <button id="accessSignOutBtn" type="button" class="hidden mx-auto text-xs text-gray-400 underline hover:text-brand-white">Sign out to use a different account</button>
-      <p class="text-[11px] text-gray-500 text-center">Need to register your interest? <a href="beta.html" class="text-brand-frost underline">Visit the beta page</a>.</p>
+      <p class="text-[11px] text-gray-500 text-center">Need to register your interest? <a href="/beta" class="text-brand-frost underline">Visit the beta page</a>.</p>
     </section>
   </main>
 
@@ -97,17 +97,17 @@
     const loginTab = document.getElementById('loginTab');
     const signupTab = document.getElementById('signupTab');
     const requestedNextPath = new URLSearchParams(location.search).get('next');
-    let safeNextPath = '/index.html';
+    let safeNextPath = '/';
     let isAdminDestination = false;
     if (requestedNextPath) {
       try {
         const destination = new URL(requestedNextPath, location.origin);
         if (
           destination.origin === location.origin
-          && !['/login.html', '/beta.html'].includes(destination.pathname)
+          && !['/login', '/beta'].includes(destination.pathname)
         ) {
           safeNextPath = `${destination.pathname}${destination.search}`;
-          isAdminDestination = destination.pathname === '/admin.html';
+          isAdminDestination = destination.pathname === '/admin';
         }
       } catch (error) {
         console.error('Ignoring invalid beta login return path:', error);
@@ -213,7 +213,7 @@
           password: document.getElementById('signupPassword').value,
           options: {
             data: { full_name: document.getElementById('signupName').value.trim() },
-            emailRedirectTo: new URL('login.html', location.href).toString(),
+            emailRedirectTo: new URL('/login', location.href).toString(),
           },
         });
 

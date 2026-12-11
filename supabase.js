@@ -20,7 +20,7 @@ async function signIn(email, password) {
   return { data, error };
 }
 
-// 3. Get Logged-In User's Courses for library.html
+// 3. Get Logged-In User's Courses for /library
 async function getMyCourses() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return [];

@@ -65,7 +65,7 @@
           </div>
           <div class="p-6 pt-0 border-t border-gray-800 mt-4 flex items-center justify-between">
             <span class="text-lg font-heading text-brand-frost">${formatPrice(course)}</span>
-            <a href="course.html?id=${slug}" class="bg-brand-forest hover:bg-brand-frost hover:text-brand-forest text-brand-white border border-gray-700 text-xs font-bold px-4 py-2 rounded-xl transition-all font-sans">Enroll Now</a>
+            <a href="/course?id=${slug}" class="bg-brand-forest hover:bg-brand-frost hover:text-brand-forest text-brand-white border border-gray-700 text-xs font-bold px-4 py-2 rounded-xl transition-all font-sans">Enroll Now</a>
           </div>
         </article>`;
     }
@@ -88,7 +88,7 @@
         </div>
         <div class="p-6 pt-4 mt-4 flex items-center justify-between border-t border-gray-800/80">
           <div><span class="text-[10px] text-gray-400 block font-sans uppercase">Lifetime Price</span><span class="text-xl font-heading text-brand-frost">${formatPrice(course)}</span></div>
-          <a href="course.html?id=${slug}" class="bg-brand-forest hover:bg-brand-frost hover:text-brand-forest text-brand-white border border-gray-700 text-xs font-bold px-5 py-2.5 rounded-xl transition-all font-sans">Enroll Now</a>
+          <a href="/course?id=${slug}" class="bg-brand-forest hover:bg-brand-frost hover:text-brand-forest text-brand-white border border-gray-700 text-xs font-bold px-5 py-2.5 rounded-xl transition-all font-sans">Enroll Now</a>
         </div>
       </article>`;
   }

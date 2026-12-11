@@ -41,7 +41,7 @@
   <!-- Header / Navigation -->
   <header class="flex flex-col md:flex-row justify-between items-center px-6 md:px-10 py-4 border-b border-brand-gray/60 gap-4 sticky top-0 bg-brand-forest/95 backdrop-blur-md z-40">
     <div class="flex items-center space-x-6">
-      <a href="index.html" class="inline-block transition-transform hover:scale-105">
+      <a href="/" class="inline-block transition-transform hover:scale-105">
         <img 
           src="C2C Logo (White).png" 
           alt="Called to Create Logo" 
@@ -59,7 +59,7 @@
     </div>
 
     <nav class="flex items-center space-x-6 text-sm font-medium">
-      <a href="explore.html" class="text-gray-300 hover:text-brand-white transition-colors flex items-center gap-1 text-xs">
+      <a href="/explore" class="text-gray-300 hover:text-brand-white transition-colors flex items-center gap-1 text-xs">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
         Back to Catalog
       </a>
@@ -280,7 +280,7 @@
 
       if (user) {
         navContainer.innerHTML = `
-          <a href="library.html" class="bg-brand-frost text-brand-forest px-6 py-2 rounded-full font-bold hover:bg-opacity-90 transition-all text-xs">My Library</a>
+          <a href="/library" class="bg-brand-frost text-brand-forest px-6 py-2 rounded-full font-bold hover:bg-opacity-90 transition-all text-xs">My Library</a>
         `;
       } else {
         navContainer.innerHTML = `
@@ -294,7 +294,7 @@
       if (!currentCourse) return;
 
       if (hasCourseAccess) {
-        window.location.href = 'library.html';
+        window.location.href = '/library';
         return;
       }
 

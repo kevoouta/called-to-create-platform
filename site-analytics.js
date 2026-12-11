@@ -3,18 +3,17 @@
   const SUPABASE_ANON_KEY = 'sb_publishable_AQZBPX4R8Q4IxQnKO2euYw_IWwlxlb9';
   const routeAliases = {
     '/': '/',
-    '/explore': '/explore.html',
-    '/how-it-works': '/how-it-works.html',
-    '/course': '/course.html',
-    '/library': '/library.html',
-    '/privacy': '/privacy.html',
-    '/terms': '/terms.html',
-    '/search': '/search.html',
-    '/shop': '/shop.html',
-    '/support': '/support.html',
+    '/explore': '/explore',
+    '/how-it-works': '/how-it-works',
+    '/course': '/course',
+    '/library': '/library',
+    '/privacy': '/privacy',
+    '/terms': '/terms',
+    '/search': '/search',
+    '/shop': '/shop',
+    '/support': '/support',
   };
-  const route = routeAliases[window.location.pathname] ||
-    (window.location.pathname.endsWith('.html') ? window.location.pathname : '/');
+  const route = routeAliases[window.location.pathname] || window.location.pathname || '/';
   const observed = new Set();
   const values = {};
   let cumulativeLayoutShift = 0;

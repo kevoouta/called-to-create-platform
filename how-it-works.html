@@ -41,7 +41,7 @@
   <!-- Header / Navigation -->
   <header class="flex flex-col md:flex-row justify-between items-center px-6 md:px-10 py-4 border-b border-brand-gray/60 gap-4 sticky top-0 bg-brand-forest/95 backdrop-blur-md z-40">
     <div class="flex items-center space-x-6">
-      <a href="index.html" class="inline-block transition-transform hover:scale-105">
+      <a href="/" class="inline-block transition-transform hover:scale-105">
         <img 
           src="C2C Logo (White).png" 
           alt="Called to Create Logo" 
@@ -56,16 +56,16 @@
 
     <!-- Navigation Links -->
     <nav class="flex items-center space-x-6 text-sm font-medium">
-      <a href="index.html" class="text-gray-300 hover:text-brand-white transition-colors text-xs font-sans">
+      <a href="/" class="text-gray-300 hover:text-brand-white transition-colors text-xs font-sans">
         Home
       </a>
-      <a href="explore.html" class="text-gray-300 hover:text-brand-white transition-colors text-xs font-sans">
+      <a href="/explore" class="text-gray-300 hover:text-brand-white transition-colors text-xs font-sans">
         Explore
       </a>
-      <a href="shop.html" class="text-gray-300 hover:text-brand-white transition-colors text-xs font-sans">
+      <a href="/shop" class="text-gray-300 hover:text-brand-white transition-colors text-xs font-sans">
         Digital Assets
       </a>
-      <a href="how-it-works.html" class="text-brand-frost font-bold border-b-2 border-brand-frost pb-0.5 text-xs font-sans">
+      <a href="/how-it-works" class="text-brand-frost font-bold border-b-2 border-brand-frost pb-0.5 text-xs font-sans">
         How It Works
       </a>
     </nav>
@@ -212,10 +212,10 @@
         Explore practical courses and ready-to-use resources for creatives, entrepreneurs, and independent founders.
       </p>
       <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-2">
-        <a href="explore.html" class="bg-brand-frost text-brand-forest px-8 py-3.5 rounded-full font-bold hover:bg-opacity-90 transition-all text-xs font-sans">
+        <a href="/explore" class="bg-brand-frost text-brand-forest px-8 py-3.5 rounded-full font-bold hover:bg-opacity-90 transition-all text-xs font-sans">
           Explore All Courses
         </a>
-        <a href="shop.html" class="bg-brand-gray border border-gray-800 text-brand-white px-8 py-3.5 rounded-full font-bold hover:border-brand-frost/50 transition-all text-xs font-sans">
+        <a href="/shop" class="bg-brand-gray border border-gray-800 text-brand-white px-8 py-3.5 rounded-full font-bold hover:border-brand-frost/50 transition-all text-xs font-sans">
           Browse Digital Assets
         </a>
       </div>
@@ -308,7 +308,7 @@
 
       if (user) {
         navContainer.innerHTML = `
-          <a href="library.html" class="bg-brand-frost text-brand-forest px-5 py-2 rounded-full font-bold hover:bg-opacity-90 transition-all text-xs font-sans">
+          <a href="/library" class="bg-brand-frost text-brand-forest px-5 py-2 rounded-full font-bold hover:bg-opacity-90 transition-all text-xs font-sans">
             My Library
           </a>
           <button onclick="handleSignOut()" class="text-gray-400 hover:text-brand-white text-xs font-sans border border-gray-800 hover:border-gray-600 px-3 py-1.5 rounded-xl transition-all cursor-pointer">
@@ -398,7 +398,7 @@
       } else {
         statusText.textContent = 'Success! Redirecting...';
         setTimeout(() => {
-          window.location.href = 'library.html';
+          window.location.href = '/library';
         }, 1000);
       }
     }

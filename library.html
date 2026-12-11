@@ -41,7 +41,7 @@
   <!-- Header / Navigation -->
   <header class="flex flex-col md:flex-row justify-between items-center px-6 md:px-10 py-4 border-b border-brand-gray/60 gap-4 sticky top-0 bg-brand-forest/95 backdrop-blur-md z-40">
     <div class="flex items-center space-x-6">
-      <a href="index.html" class="inline-block transition-transform hover:scale-105">
+      <a href="/" class="inline-block transition-transform hover:scale-105">
         <img 
           src="C2C Logo (White).png" 
           alt="Called to Create Logo" 
@@ -60,21 +60,21 @@
 
     <!-- Navigation Links -->
     <nav class="flex items-center space-x-4 text-sm font-medium">
-      <a href="index.html" class="text-gray-300 hover:text-brand-white transition-colors text-xs font-sans">
+      <a href="/" class="text-gray-300 hover:text-brand-white transition-colors text-xs font-sans">
         Home
       </a>
-      <a href="explore.html" class="text-gray-300 hover:text-brand-white transition-colors text-xs font-sans">
+      <a href="/explore" class="text-gray-300 hover:text-brand-white transition-colors text-xs font-sans">
         Explore
       </a>
-      <a href="shop.html" class="text-gray-300 hover:text-brand-white transition-colors text-xs font-sans">
+      <a href="/shop" class="text-gray-300 hover:text-brand-white transition-colors text-xs font-sans">
         Digital Assets
       </a>
-      <a href="how-it-works.html" class="text-gray-300 hover:text-brand-white transition-colors text-xs font-sans">
+      <a href="/how-it-works" class="text-gray-300 hover:text-brand-white transition-colors text-xs font-sans">
         How It Works
       </a>
       <div class="flex items-center gap-2">
         <!-- SHARED_CART -->
-        <a href="library.html" class="bg-brand-frost text-brand-forest px-5 py-2 rounded-full font-bold hover:bg-opacity-90 transition-all transform hover:scale-105 text-xs">
+        <a href="/library" class="bg-brand-frost text-brand-forest px-5 py-2 rounded-full font-bold hover:bg-opacity-90 transition-all transform hover:scale-105 text-xs">
           My Library
         </a>
       </div>
@@ -169,7 +169,7 @@
           <h3 class="text-2xl font-heading tracking-wide text-brand-white">Purchased Shop Assets</h3>
           <p class="text-xs text-gray-400">Your confirmed digital asset purchases are available for secure download here.</p>
         </div>
-        <a href="shop.html" class="text-xs text-brand-frost underline font-bold">Browse Digital Assets</a>
+        <a href="/shop" class="text-xs text-brand-frost underline font-bold">Browse Digital Assets</a>
       </div>
       <div id="purchasedShopAssetList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <p class="col-span-full text-xs text-gray-400">Loading your shop purchases...</p>
@@ -340,7 +340,7 @@
           await initializeUserDashboard(session.user);
           await loadUserProfileData(session.user.id);
         } else {
-          window.location.href = 'index.html';
+          window.location.href = '/';
         }
       });
     });
@@ -526,7 +526,7 @@
           container.innerHTML = `
             <div class="col-span-full bg-brand-gray border border-gray-800 rounded-3xl p-8 text-center space-y-4">
               <p class="text-gray-400 text-sm font-sans">You are not enrolled in any courses yet.</p>
-              <a href="index.html#courses" class="inline-block bg-brand-frost text-brand-forest px-6 py-2.5 rounded-full font-bold text-xs font-sans hover:bg-opacity-90 transition-all">
+              <a href="/#courses" class="inline-block bg-brand-frost text-brand-forest px-6 py-2.5 rounded-full font-bold text-xs font-sans hover:bg-opacity-90 transition-all">
                 Browse Courses
               </a>
             </div>
@@ -571,7 +571,7 @@
 
           <div class="space-y-4 pt-2 border-t border-gray-800/80">
             <a 
-              href="course.html?id=${encodeURIComponent(course.slug || course.id)}"
+              href="/course?id=${encodeURIComponent(course.slug || course.id)}"
               class="w-full bg-brand-frost text-brand-forest font-bold py-2.5 rounded-2xl text-xs flex items-center justify-center gap-2 hover:bg-opacity-90 transition-all font-sans"
             >
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
@@ -660,7 +660,7 @@
         container.innerHTML = `
           <div class="col-span-full bg-black/40 border border-gray-800/80 rounded-2xl p-6 text-center">
             <p class="text-xs text-gray-400 font-sans">You do not have any shop purchases yet.</p>
-            <a href="shop.html" class="inline-block mt-3 text-xs text-brand-frost underline font-bold">Explore Digital Assets</a>
+            <a href="/shop" class="inline-block mt-3 text-xs text-brand-frost underline font-bold">Explore Digital Assets</a>
           </div>
         `;
         return;
@@ -780,7 +780,7 @@
     // 6. Global Sign Out Function
     async function handleSignOut() {
       await window.supabaseClient.auth.signOut();
-      window.location.href = 'index.html';
+      window.location.href = '/';
     }
 
 

@@ -334,7 +334,7 @@
     if (type === 'course') {
       itemsContainer.append(makeCheckoutLink(
         'Checkout this course',
-        `course.html?id=${encodeURIComponent(item.slug || item.id)}&open_cart=1`
+        `/course?id=${encodeURIComponent(item.slug || item.id)}&open_cart=1`
       ));
     }
   }

@@ -22,7 +22,7 @@ afterEach(() => {
 test('redirects protected pages without an access cookie to login', async () => {
   let nextCalled = false;
   const response = await betaGate(
-    new Request('https://example.test/library.html?view=assets'),
+    new Request('https://example.test/library?view=assets'),
     { next: async () => {
       nextCalled = true;
       return new Response('private');
@@ -32,7 +32,7 @@ test('redirects protected pages without an access cookie to login', async () => 
   assert.equal(response.status, 302);
   assert.equal(
     response.headers.get('location'),
-    'https://example.test/login.html?next=%2Flibrary.html%3Fview%3Dassets',
+    'https://example.test/login?next=%2Flibrary%3Fview%3Dassets',
   );
   assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.equal(nextCalled, false);
@@ -43,7 +43,7 @@ test('leaves public beta and login pages available without a session', async () 
     throw new Error('Public routes must not call Supabase.');
   };
   const response = await betaGate(
-    new Request('https://example.test/beta.html'),
+    new Request('https://example.test/beta'),
     { next: async () => new Response('public') },
   );
 
@@ -57,7 +57,7 @@ test('protects the static course catalog data file', async () => {
   );
 
   assert.equal(response.status, 302);
-  assert.match(response.headers.get('location'), /^https:\/\/example\.test\/login\.html\?/);
+  assert.match(response.headers.get('location'), /^https:\/\/example\.test\/login\?/);
 });
 
 test('rejects authenticated users whose beta application is not approved', async () => {
@@ -68,14 +68,14 @@ test('rejects authenticated users whose beta application is not approved', async
     return Response.json(false);
   };
   const response = await betaGate(
-    new Request('https://example.test/explore.html', {
+    new Request('https://example.test/explore', {
       headers: { cookie: 'c2c_beta_access=valid.jwt.token' },
     }),
     { next: async () => new Response('private') },
   );
 
   assert.equal(response.status, 302);
-  assert.match(response.headers.get('location'), /^https:\/\/example\.test\/login\.html\?/);
+  assert.match(response.headers.get('location'), /^https:\/\/example\.test\/login\?/);
 });
 
 test('serves approved pages without allowing shared-cache storage', async () => {
@@ -88,7 +88,7 @@ test('serves approved pages without allowing shared-cache storage', async () => 
     return Response.json(true);
   };
   const response = await betaGate(
-    new Request('https://example.test/explore.html', {
+    new Request('https://example.test/explore', {
       headers: { cookie: 'c2c_beta_access=valid.jwt.token' },
     }),
     { next: async () => new Response('private page') },
