@@ -24,6 +24,10 @@ const footer = await readFile(footerPath, 'utf8');
 const paystackScript = '  <script src="https://js.paystack.co/v2/inline.js"></script>';
 const sharedCartScript = '  <script src="shared-cart.js"></script>';
 const betaAuthScript = '  <script src="beta-auth.js"></script>';
+const faviconTags = [
+  '  <link rel="icon" type="image/png" href="/favicon.png">',
+  '  <link rel="apple-touch-icon" href="/favicon.png">',
+].join('\n');
 await rm(outputDirectory, { recursive: true, force: true });
 await mkdir(outputDirectory, { recursive: true });
 
@@ -45,6 +49,9 @@ for (const entry of entries) {
 
   if (extname(entry.name) === '.html') {
     let html = await readFile(sourcePath, 'utf8');
+    if (!/rel=["'][^"']*(?:icon|apple-touch-icon)/i.test(html)) {
+      html = html.replace(/<\/head>/i, `${faviconTags}\n</head>`);
+    }
     const markerCount = html.split(footerMarker).length - 1;
     const cartMarkerCount = html.split(cartMarker).length - 1;
 
