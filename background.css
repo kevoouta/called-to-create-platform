@@ -1,0 +1,23 @@
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background-color: #132519;
+  background-image: url("Background.png");
+  background-repeat: repeat;
+  background-position: top left;
+  background-size: 354px 177px;
+}
+
+body > .fixed.inset-0.bg-brand-forest\/95 {
+  z-index: 0;
+  background-color: rgba(19, 37, 25, 0.82) !important;
+}
+
+@media (min-width: 768px) {
+  body {
+    background-size: auto;
+  }
+}
