@@ -30,6 +30,34 @@ To enable the gate:
 
 Only the Netlify Edge Function should decide whether a page can be served. The browser cookie is a session token, not an approval flag; the Edge Function verifies it with Supabase and checks approval. The database policies and protected Supabase functions independently enforce beta approval. Do not grant public or anonymous read access to beta applications.
 
+## Brevo email automation
+
+The `email-service` Edge Function sends transactional email through Brevo and processes the `email_delivery_jobs` queue. Database triggers enqueue beta, welcome, payment, purchase, and newsletter acknowledgments. A `pg_cron` job invokes the worker every minute. Jobs are claimed atomically, retried after errors, and deduplicated.
+
+Complete setup in this order:
+
+1. Generate a unique random worker token (at least 32 random bytes). In Supabase Dashboard → Vault, store it under the exact name `email_service_worker_secret`. Add the same value as the `EMAIL_SERVICE_WORKER_SECRET` Edge Function secret. Do not share it in chat or commit it. The cron job uses this least-privilege token, not the service-role key, to authenticate to the worker. Restrict access to Vault and the `pg_net` request queue to trusted database administrators.
+2. Set the other Edge Function secrets using the Supabase CLI or Dashboard. Keep the Brevo API key server-side and leave test mode enabled:
+
+   ```sh
+   npx supabase secrets set BREVO_API_KEY=YOUR_BREVO_API_KEY BREVO_TEST_MODE=true
+   ```
+
+   Do not set `BREVO_NEWSLETTER_LIST_ID` until the Brevo contact list has been created and its numeric ID is known.
+3. Configure Supabase Auth SMTP in Dashboard → Authentication → SMTP Settings with the Brevo SMTP login and key. Use `smtp-relay.brevo.com:587`, sender `hello@called2create.africa`, and a sender verified in Brevo. The matching `supabase/config.toml` settings are for local configuration only; never commit SMTP credentials.
+4. Deploy the worker and push the migration:
+
+   ```sh
+   npx supabase functions deploy email-service
+   npx supabase db push
+   ```
+
+   The migration requires Vault, `pg_cron`, and `pg_net`; it stops with an explicit error if the `email_service_worker_secret` Vault secret is missing. The worker checks this token directly and uses the service-role key only for its internal database calls. Test mode pauses queue processing without marking jobs sent or consuming retries.
+5. To verify delivery, enqueue a single test job addressed to an inbox you control using `public.enqueue_email_delivery` from the Supabase SQL Editor. Confirm that the queue contains only intended messages before setting `BREVO_TEST_MODE=false` and allowing the cron worker to send them. Do not use a public endpoint to send arbitrary test messages.
+6. When the newsletter list is ready, set its numeric ID as `BREVO_NEWSLETTER_LIST_ID`. Without it, newsletter acknowledgments may still be sent, but contact sync is skipped rather than creating an unlisted Brevo contact. Confirm consent and unsubscribe handling before using the list for campaigns.
+
+Until template IDs exist, the Edge Function uses built-in HTML templates. Optional template IDs can be configured as server-side secrets named `BREVO_TEMPLATE_BETA_APPLICANT_RECEIVED`, `BREVO_TEMPLATE_BETA_APPROVED`, `BREVO_TEMPLATE_BETA_REJECTED`, `BREVO_TEMPLATE_WELCOME`, `BREVO_TEMPLATE_PAYMENT_RECEIPT`, `BREVO_TEMPLATE_PURCHASE_DELIVERY`, and `BREVO_TEMPLATE_NEWSLETTER_SUBSCRIBED`.
+
 ## Paystack checkout
 
 The course and digital-asset cart drawers open Paystack Inline checkout in a popup through the `paystack-checkout` Supabase Edge Function. The function calculates prices from Supabase, verifies completed transactions with Paystack, and records successful orders. Course orders also create the corresponding enrollment. Never put the Paystack secret key in browser code.

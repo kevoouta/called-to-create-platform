@@ -1,4 +1,8 @@
 {
     "liveServer.settings.port": 5502,
-    "liveServer.settings.root": "/dist"
+    "liveServer.settings.root": "/dist",
+    "deno.enable": true,
+    "deno.enablePaths": [
+        "supabase/functions"
+    ]
 }

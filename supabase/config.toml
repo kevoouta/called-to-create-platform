@@ -8,6 +8,15 @@ additional_redirect_urls = [
   "https://studious-goldfish-xrpqr94jxjv724rj-5501.app.github.dev/library.html",
 ]
 
+[auth.email.smtp]
+enabled = true
+host = "smtp-relay.brevo.com"
+port = 587
+user = "env(BREVO_SMTP_USER)"
+pass = "env(BREVO_SMTP_KEY)"
+admin_email = "hello@called2create.africa"
+sender_name = "Called to Create"
+
 [functions.paystack-checkout]
 verify_jwt = false
 
@@ -21,4 +30,7 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.admin-bunny-upload]
+verify_jwt = false
+
+[functions.email-service]
 verify_jwt = false
